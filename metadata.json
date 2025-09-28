@@ -1,0 +1,9 @@
+{
+  "name": "Agente de Comunicação Poliglota",
+  "description": "Uma aplicação que captura, transcreve e traduz conversas de áudio em tempo real, salva o histórico e oferece uma ferramenta de tradução rápida de frases.",
+  "requestFramePermissions": [
+    "microphone",
+    "camera",
+    "display-capture"
+  ]
+}
