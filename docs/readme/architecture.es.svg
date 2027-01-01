@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 860" width="1200" height="860" role="img" aria-labelledby="t d" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif"><title id="t">Arquitectura de Poliglota</title><desc id="d">Dos canales de sonido pasan por un intérprete que escucha y traduce. La conversación alimenta el acta y la búsqueda, y cada punto lleva la frase exacta.</desc><rect width="1200" height="860" rx="28" fill="#eefafb"/>
+<rect x="316" y="36" width="368" height="426" rx="30" fill="#d8f2f5"/><text x="344" y="78" font-size="25" font-weight="700" fill="#03262d">Intérprete, por canal</text>
+<path d="M260 130 L330 130" fill="none" stroke="#0b6a78" stroke-width="3" stroke-linecap="round"/>
+<path d="M340 130 L326 122 L326 138Z" fill="#0b6a78" stroke="#0b6a78" stroke-width="2" stroke-linejoin="round"/>
+<path d="M260 320 L286 320 Q300 320 300 306 L300 186 Q300 172 314 172 L330 172" fill="none" stroke="#0b6a78" stroke-width="3" stroke-linecap="round"/>
+<path d="M340 172 L326 164 L326 180Z" fill="#0b6a78" stroke="#0b6a78" stroke-width="2" stroke-linejoin="round"/>
+<path d="M500 190 L500 212" fill="none" stroke="#0b6a78" stroke-width="3" stroke-linecap="round"/>
+<path d="M500 222 L492 208 L508 208Z" fill="#0b6a78" stroke="#0b6a78" stroke-width="2" stroke-linejoin="round"/>
+<path d="M660 268 L730 268" fill="none" stroke="#0b6a78" stroke-width="3" stroke-linecap="round"/>
+<path d="M740 268 L726 260 L726 276Z" fill="#0b6a78" stroke="#0b6a78" stroke-width="2" stroke-linejoin="round"/>
+<path d="M660 392 L686 392 Q700 392 700 378 L700 234 Q700 220 714 220 L730 220" fill="none" stroke="#0b6a78" stroke-width="3" stroke-linecap="round"/>
+<path d="M740 220 L726 212 L726 228Z" fill="#0b6a78" stroke="#0b6a78" stroke-width="2" stroke-linejoin="round"/>
+<path d="M990 290 L990 510" fill="none" stroke="#0b6a78" stroke-width="3" stroke-linecap="round"/>
+<path d="M990 520 L982 506 L998 506Z" fill="#0b6a78" stroke="#0b6a78" stroke-width="2" stroke-linejoin="round"/>
+<path d="M990 484 L224 484 Q210 484 210 498 L210 510" fill="none" stroke="#0b6a78" stroke-width="3" stroke-linecap="round"/>
+<path d="M210 520 L202 506 L218 506Z" fill="#0b6a78" stroke="#0b6a78" stroke-width="2" stroke-linejoin="round"/>
+<path d="M600 484 L600 510" fill="none" stroke="#0b6a78" stroke-width="3" stroke-linecap="round"/>
+<path d="M600 520 L592 506 L608 506Z" fill="#0b6a78" stroke="#0b6a78" stroke-width="2" stroke-linejoin="round"/>
+<path d="M990 624 L990 662" fill="none" stroke="#0b6a78" stroke-width="3" stroke-linecap="round"/>
+<path d="M990 672 L982 658 L998 658Z" fill="#0b6a78" stroke="#0b6a78" stroke-width="2" stroke-linejoin="round"/>
+<path d="M210 624 L210 662" fill="none" stroke="#0b6a78" stroke-width="3" stroke-linecap="round"/>
+<path d="M210 672 L202 658 L218 658Z" fill="#0b6a78" stroke="#0b6a78" stroke-width="2" stroke-linejoin="round"/>
+<path d="M600 624 L600 662" fill="none" stroke="#0b6a78" stroke-width="3" stroke-linecap="round"/>
+<path d="M600 672 L592 658 L608 658Z" fill="#0b6a78" stroke="#0b6a78" stroke-width="2" stroke-linejoin="round"/>
+<path d="M820 718 L780 718" fill="none" stroke="#0b6a78" stroke-width="3" stroke-linecap="round"/>
+<path d="M770 718 L784 726 L784 710Z" fill="#0b6a78" stroke="#0b6a78" stroke-width="2" stroke-linejoin="round"/>
+<rect x="40" y="110" width="220" height="100" rx="20" fill="#aee9ef" stroke="#aee9ef" stroke-width="2.5"/>
+<text x="62" y="154" font-size="22" font-weight="700" fill="#03262d">Tu micrófono</text>
+<text x="62" y="182" font-size="18" fill="#1d4d57">tu voz</text>
+<rect x="40" y="270" width="220" height="100" rx="20" fill="#aee9ef" stroke="#aee9ef" stroke-width="2.5"/>
+<text x="62" y="314" font-size="22" font-weight="700" fill="#03262d">La reunión</text>
+<text x="62" y="342" font-size="18" fill="#1d4d57">pestaña compartida</text>
+<rect x="340" y="98" width="320" height="92" rx="20" fill="#ffffff" stroke="#0e8d9c" stroke-width="2.5"/>
+<text x="362" y="138" font-size="22" font-weight="700" fill="#03262d">Corte y filtro de eco</text>
+<text x="362" y="166" font-size="18" fill="#3f6670">separa frases, quita el eco</text>
+<rect x="340" y="222" width="320" height="92" rx="20" fill="#04323b" stroke="#04323b" stroke-width="2.5"/>
+<text x="362" y="250" font-size="22" font-weight="700" fill="#ffffff">Modelos locales</text>
+<text x="362" y="278" font-size="18" fill="#dffbff">Whisper base y traducción de</text>
+<text x="362" y="301" font-size="18" fill="#dffbff">Mozilla</text>
+<rect x="340" y="346" width="320" height="92" rx="20" fill="#04323b" stroke="#04323b" stroke-width="2.5"/>
+<text x="362" y="386" font-size="22" font-weight="700" fill="#ffffff">Gemini Live</text>
+<text x="362" y="414" font-size="18" fill="#dffbff">opcional, token que vence</text>
+<rect x="740" y="170" width="420" height="120" rx="20" fill="#aee9ef" stroke="#aee9ef" stroke-width="2.5"/>
+<text x="762" y="224" font-size="22" font-weight="700" fill="#03262d">Charla en dos idiomas</text>
+<text x="762" y="252" font-size="18" fill="#1d4d57">lado, tiempo, original, traducción</text>
+<rect x="40" y="520" width="340" height="104" rx="20" fill="#ffffff" stroke="#0e8d9c" stroke-width="2.5"/>
+<text x="62" y="566" font-size="22" font-weight="700" fill="#03262d">Acta por reglas</text>
+<text x="62" y="594" font-size="18" fill="#3f6670">un lado propone, el otro acepta</text>
+<rect x="430" y="520" width="340" height="104" rx="20" fill="#ffffff" stroke="#0e8d9c" stroke-width="2.5"/>
+<text x="452" y="554" font-size="22" font-weight="700" fill="#03262d">Búsqueda</text>
+<text x="452" y="582" font-size="18" fill="#3f6670">halla el fragmento o dice que</text>
+<text x="452" y="605" font-size="18" fill="#3f6670">nadie habló de eso</text>
+<rect x="820" y="520" width="340" height="104" rx="20" fill="#04323b" stroke="#04323b" stroke-width="2.5"/>
+<text x="842" y="552" font-size="22" font-weight="700" fill="#ffffff">Modelo de lenguaje</text>
+<text x="842" y="578" font-size="22" font-weight="700" fill="#ffffff">pequeño</text>
+<text x="842" y="606" font-size="18" fill="#dffbff">opcional, solo un borrador</text>
+<rect x="820" y="672" width="340" height="92" rx="20" fill="#ffffff" stroke="#0e8d9c" stroke-width="2.5"/>
+<text x="842" y="712" font-size="22" font-weight="700" fill="#03262d">Comprobador</text>
+<text x="842" y="740" font-size="18" fill="#3f6670">sin frase exacta, no entra</text>
+<rect x="40" y="672" width="730" height="92" rx="20" fill="#ffd84a" stroke="#ffd84a" stroke-width="2.5"/>
+<text x="62" y="712" font-size="22" font-weight="700" fill="#2b2200">Tú</text>
+<text x="62" y="740" font-size="18" fill="#4a3c00">lees, escuchas, copias el acta</text>
+<rect x="44" y="810" width="24" height="18" rx="7" fill="#04323b" stroke="#04323b" stroke-width="2"/><text x="77" y="825" font-size="17" fill="#3f6670">Modelo de voz o lenguaje</text>
+<rect x="359.4" y="810" width="24" height="18" rx="7" fill="#ffffff" stroke="#0e8d9c" stroke-width="2"/><text x="392.4" y="825" font-size="17" fill="#3f6670">Código fijo</text>
+<rect x="527.5999999999999" y="810" width="24" height="18" rx="7" fill="#ffd84a" stroke="#ffd84a" stroke-width="2"/><text x="560.5999999999999" y="825" font-size="17" fill="#3f6670">Persona</text>
+<rect x="649.8" y="810" width="24" height="18" rx="7" fill="#aee9ef" stroke="#aee9ef" stroke-width="2"/><text x="682.8" y="825" font-size="17" fill="#3f6670">Dato</text></svg>

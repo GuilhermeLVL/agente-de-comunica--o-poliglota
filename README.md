@@ -2,7 +2,7 @@
 
 **An interpreter for meetings in two languages. Each side reads in its own, and the minutes keep only what both sides agreed on, with the exact words.**
 
-English · [Português](README.pt-BR.md)
+English · [Português](README.pt-BR.md) · [Español](README.es.md)
 
 ![The top half shows the meeting in English, the bottom half in Portuguese. On the right, the minutes say the demo moved from Friday to Monday, with one quote from each side](docs/readme/app.webp)
 

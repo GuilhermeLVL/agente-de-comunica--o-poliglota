@@ -2,7 +2,7 @@
 
 **Um intérprete para reuniões em duas línguas. Cada lado lê na sua, e a ata guarda só o que os dois combinaram, com a fala exata.**
 
-[English](README.md) · Português
+[English](README.md) · Português · [Español](README.es.md)
 
 ![A metade de cima mostra a reunião em inglês, a de baixo em português. À direita, a ata diz que a demonstração passou de sexta para segunda, com uma fala de cada lado](docs/readme/app.webp)
 
