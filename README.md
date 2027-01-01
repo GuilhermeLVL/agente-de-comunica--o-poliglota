@@ -123,6 +123,6 @@ scripts/          model download and WebAssembly setup
 
 [Whisper](https://github.com/openai/whisper) base in the [onnx-community](https://huggingface.co/onnx-community/whisper-base) export (Apache 2.0), through [Transformers.js](https://github.com/huggingface/transformers.js). [Firefox Translations models](https://github.com/mozilla/firefox-translations-models) and [Bergamot](https://github.com/browsermt/bergamot-translator) (MPL 2.0). Voices made with [Piper](https://github.com/OHF-Voice/piper1-gpl), from the cadu (CC0) and LJ Speech (public domain) datasets. [Gabarito](https://fonts.google.com/specimen/Gabarito) typeface (OFL).
 
-## License
+## Author
 
-[MIT](LICENSE). Built by [Guilherme Pinheiro de Oliveira](https://full-stack-ai-portfolio.vercel.app/).
+Built by [Guilherme Pinheiro de Oliveira](https://full-stack-ai-portfolio.vercel.app/).

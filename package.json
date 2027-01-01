@@ -3,7 +3,6 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "license": "MIT",
   "scripts": {
     "dev": "node scripts/prepare-engine.mjs && vite",
     "build": "node scripts/prepare-engine.mjs && tsc --noEmit && vite build",
