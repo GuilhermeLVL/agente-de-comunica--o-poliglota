@@ -1,73 +1,128 @@
-# Agente de Comunicação Poliglota 
+# Poliglota
 
-**Traduza e analise conversas de áudio em tempo real com o poder da IA.**
+**An interpreter for meetings in two languages. Each side reads in its own, and the minutes keep only what both sides agreed on, with the exact words.**
 
-Este projeto é uma aplicação de desktop moderna que atua como um assistente de comunicação, projetado para quebrar barreiras de idioma em tempo real. Ele captura áudio tanto do seu microfone quanto da saída de som do seu sistema (como em uma reunião online), transcreve o que é dito e traduz para o idioma de sua escolha instantaneamente.
+English · [Português](README.pt-BR.md)
 
-Além disso, todas as conversas podem ser salvas, e você pode usar um chat com IA para fazer perguntas e extrair insights do conteúdo de diálogos passados.
+![The top half shows the meeting in English, the bottom half in Portuguese. On the right, the minutes say the demo moved from Friday to Monday, with one quote from each side](docs/readme/app.webp)
 
-## ✨ Funcionalidades Principais
+*The app playing its example meeting. Above the line, everything is in English. Below it, everything is in Portuguese.*
 
-*   **Tradução em Tempo Real:** Utiliza a API Gemini para obter transcrição e tradução de baixa latência, exibindo o texto original e o traduzido na tela à medida que a conversa acontece.
-*   **Captura de Áudio Dupla:** Monitora simultaneamente a sua voz (via microfone) e o áudio de outras pessoas (via saída de som do sistema), diferenciando visualmente quem está falando.
-*   **Histórico de Conversas:** Salve sessões de transcrição com um título personalizado. Todas as conversas ficam armazenadas localmente no seu navegador para privacidade e fácil acesso.
-*   **Chat com Contexto:** Selecione uma conversa salva e faça perguntas a um assistente de IA. Pergunte coisas como "Faça um resumo dos pontos principais", "Quais foram as decisões tomadas?" ou "Quando o tópico X foi mencionado?".
-*   **Tradução Rápida "Aperte e Fale":** Uma ferramenta para traduzir rapidamente uma frase falada sem precisar iniciar uma sessão de captura completa.
-*   **Interface Intuitiva:** Um design limpo e moderno construído com TailwindCSS, com seleção fácil de dispositivos de áudio e idioma de destino.
+**[Try the interactive demo](https://full-stack-ai-portfolio.vercel.app/projects?p=poliglota)**
 
-## 🚀 Stack Tecnológica
+Built with TypeScript, React, Whisper, Mozilla's translation models and WebAssembly. Gemini Live is optional.
 
-*   **Frontend:** React.js, TypeScript
-*   **Estilização:** TailwindCSS
-*   **API de IA:** Google Gemini API (especificamente o modelo `gemini-2.5-flash-native-audio-preview-09-2025` para streaming e `gemini-2.5-flash` para o chat).
-*   **Web APIs:**
-    *   `Web Audio API`: Para processamento de áudio em tempo real.
-    *   `MediaDevices (getUserMedia / getDisplayMedia)`: Para capturar streams de áudio do microfone e do sistema.
-*   **Armazenamento:** `localStorage` do navegador para salvar as configurações do usuário e o histórico de conversas.
+## The problem
 
-## ⚙️ Como Funciona
+In a meeting held in someone else's language, people lose details live and later argue about what was decided. A summary written by a model does not settle it, because nobody can tell which sentence it came from.
 
-A aplicação é um *Single Page Application (SPA)* que roda inteiramente no navegador.
+Poliglota listens to two separate channels: your microphone and the meeting tab. That gives it something a single recording does not have. It knows which side is talking, so it can require both sides before writing down a decision.
 
-1.  **Captura de Áudio:**
-    *   **Microfone:** `navigator.mediaDevices.getUserMedia()` é usado para capturar o áudio do dispositivo de entrada selecionado.
-    *   **Áudio do Sistema:** Uma técnica com `navigator.mediaDevices.getDisplayMedia()` é empregada. O navegador solicita o compartilhamento de uma tela ou aba, mas o aplicativo captura apenas a *trilha de áudio* associada, descartando o vídeo. Isso permite capturar o áudio de uma chamada do Zoom, Google Meet ou qualquer outra mídia.
+## How it works
 
-2.  **Processamento e Streaming:**
-    *   O áudio bruto capturado é processado usando a `Web Audio API` e convertido para o formato PCM exigido pela API Gemini.
-    *   A aplicação estabelece uma conexão WebSocket persistente com a API Gemini através do método `ai.live.connect()`.
-    *   Os pedaços de áudio são enviados continuamente via WebSocket.
+1. **Two channels come in.** The microphone is you. The sound of the shared tab is them.
+2. **Each line is heard and translated.** By models on your computer or by Gemini Live, behind the same interface.
+3. **The minutes write themselves.** One side proposes and the other accepts: decision. Somebody says "I will send": task. Somebody asks for time: open item.
+4. **Everything points to a sentence.** Click an item and you hear or see the line it came from.
+5. **You ask, it finds.** The answer is the passage. If nobody spoke about it, it says so.
 
-3.  **Transcrição e Tradução:**
-    *   A API Gemini processa o áudio em tempo real e envia de volta mensagens contendo o texto transcrito (fala original) e o texto traduzido (saída do modelo).
-    *   Uma `systemInstruction` cuidadosamente elaborada instrui o modelo a atuar puramente como um tradutor para o idioma alvo.
-    *   A UI é atualizada dinamicamente para exibir os segmentos da conversa.
+## Architecture
 
-4.  **Salvamento e Chat:**
-    *   Quando o usuário salva uma conversa, o array de segmentos de diálogo é serializado como JSON e salvo no `localStorage`.
-    *   Na aba de Chat, ao selecionar uma conversa, o conteúdo dela é formatado e enviado como contexto inicial para uma nova sessão de chat com o modelo Gemini. Isso permite que as respostas do assistente sejam baseadas no conteúdo daquela conversa específica.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/architecture-dark.svg">
+  <img alt="Two audio channels go through an interpreter that hears and translates. The conversation feeds the minutes and the search, and every item carries an exact quote." src="docs/readme/architecture.svg">
+</picture>
 
-## 📁 Estrutura dos Arquivos
+Everything runs in the browser. The only server is a small one that trades the Google key for a short-lived token, and it is needed only for Gemini.
 
+## Design decisions
+
+| Decision | Why | What it costs |
+| :-- | :-- | :-- |
+| A decision needs both channels | One person saying "then it is Friday" decides nothing. The reply from the other side does. | Agreements given by silence or outside the meeting are missed. |
+| Rules write the minutes by default | They run on each new line, cost nothing and always give the same result. | They know common ways of proposing and accepting in Portuguese and English. Unusual phrasing slips by. |
+| A language model only drafts | A small model can replace the rules, but each item must quote a real line word for word. Dates and amounts are read from the quote by code. | Good items with a sloppy quote are refused too. |
+| Local models first | The sound of a meeting is sensitive. Whisper base and Mozilla's models run here after one download. | About 150 MB, Portuguese and English only, and more mistakes than a large model. |
+| Two rows of text, not a chat | Your eyes stay in one place, always in your language. | Older lines are read on the timeline, not by scrolling. |
+
+## Patterns in the code
+
+| Pattern | Where |
+| :-- | :-- |
+| One contract, several engines | [`src/engines/types.ts`](src/engines/types.ts), [`local.ts`](src/engines/local.ts), [`gemini.ts`](src/engines/gemini.ts) |
+| Pure core, with no screen or network | [`src/core/`](src/core) |
+| Negotiation as a state machine | [`src/core/minutes.ts`](src/core/minutes.ts) |
+| Checking what a model claims | [`src/assistants/checker.ts`](src/assistants/checker.ts) |
+| Cutting speech by energy, with a floor that follows the room | [`src/audio/segmenter.ts`](src/audio/segmenter.ts) |
+| Dropping speaker sound that leaks into the microphone | [`src/audio/echo.ts`](src/audio/echo.ts) |
+| Short-lived credentials | [`server/token.mjs`](server/token.mjs) |
+
+## Where AI is used, and where it is not
+
+**AI** turns sound into text and text into the other language. Optionally, a small language model drafts the minutes.
+
+**Code** splits the lines, decides what counts as an agreement, reads dates and amounts, searches, and refuses any quote that is not in the transcript.
+
+## How it was tested
+
+- **60 tests** passed on 1 January 2027. They cover one-sided agreements, refusals, "let me check", a decision that changes twice, invented quotes, broken storage and the token server.
+- The segmenter and the echo guard are tested on recorded speech, kept in `tests/audio`.
+- The local interpreter was run in Chrome with a recorded voice as the microphone, and with the sound of another tab. Each line took about 1 second to hear and under 0.4 to translate on a shared 2-core machine.
+- **The Gemini path was written from the current documentation and has not been run against the real service.** The optional minutes model was tested only with fake answers.
+
+The example meeting is fictional and its voices are synthetic. The words and translations you see are what the local models returned, recorded and not corrected. I picked takes of the voice that Whisper understood.
+
+## Run it
+
+You need Node 22.18 or newer and Chrome.
+
+```bash
+npm install
+npm run dev        # http://localhost:5173, with the example meeting
 ```
-/
-├── index.html                # Ponto de entrada HTML
-├── index.tsx                 # Ponto de entrada do React, renderiza o App
-├── App.tsx                   # Componente principal, gerencia as telas e o estado global
-├── types.ts                  # Definições de tipos e interfaces TypeScript
-├── constants.ts              # Constantes (ex: lista de idiomas)
-├── metadata.json             # Metadados da aplicação
-│
-├── components/
-│   ├── TranscriptionView.tsx # Lida com a captura de áudio, transcrição e UI principal
-│   ├── HistoryView.tsx       # Barra lateral que exibe a lista de conversas salvas
-│   ├── ChatView.tsx          # Interface de chat para interagir com o histórico
-│   └── icons.tsx             # Componentes de ícones SVG
-│
-└── utils/
-    └── audioUtils.ts         # Funções utilitárias para processamento de áudio
+
+For your own meetings on this computer, download the models once. Each file is checked against a known SHA-256.
+
+```bash
+npm run models     # about 150 MB, to public/models
 ```
 
-## 🔑 Configuração da API Key
+To use Gemini instead, keep the key in the token server:
 
-Este projeto requer uma chave de API do Google Gemini. O código está configurado para ler a chave diretamente da variável de ambiente `process.env.API_KEY` no ambiente de execução. Certifique-se de que esta variável esteja disponível para que a aplicação possa se autenticar com sucesso.
+```bash
+GEMINI_API_KEY=... npm run token-server
+```
+
+```bash
+npm test
+npm run build
+```
+
+## Known limits
+
+- Whisper base makes mistakes, more in Portuguese than in English. With other synthetic voices it heard "contrato" as "contato" and lost the day of a meeting.
+- The translation model is small and literal. It turned "Friday at three works for us" into "sexta às três obras para nós".
+- The app knows two sides, not who is who inside the meeting.
+- Sharing a tab with sound works in Chrome and Edge. Safari and Firefox do not offer it.
+- Saved meetings live in this browser. Clearing its data deletes them.
+
+## Project structure
+
+```text
+src/core/         the minutes, the search and the text rules
+src/audio/        capture, segmenter and echo guard
+src/engines/      interpreters: local models and Gemini Live
+src/assistants/   who writes the minutes, and the checker
+src/rehearsal/    the recorded example meeting
+src/ui/           screens
+server/           token server for Gemini
+scripts/          model download and WebAssembly setup
+```
+
+## Credits
+
+[Whisper](https://github.com/openai/whisper) base in the [onnx-community](https://huggingface.co/onnx-community/whisper-base) export (Apache 2.0), through [Transformers.js](https://github.com/huggingface/transformers.js). [Firefox Translations models](https://github.com/mozilla/firefox-translations-models) and [Bergamot](https://github.com/browsermt/bergamot-translator) (MPL 2.0). Voices made with [Piper](https://github.com/OHF-Voice/piper1-gpl), from the cadu (CC0) and LJ Speech (public domain) datasets. [Gabarito](https://fonts.google.com/specimen/Gabarito) typeface (OFL).
+
+## License
+
+[MIT](LICENSE). Built by [Guilherme Pinheiro de Oliveira](https://full-stack-ai-portfolio.vercel.app/).

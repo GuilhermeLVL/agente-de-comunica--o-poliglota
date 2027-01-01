@@ -1,22 +1,34 @@
 {
-  "name": "agente-de-comunicação-poliglota",
+  "name": "agente-poliglota",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
   "type": "module",
+  "license": "MIT",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview"
+    "dev": "node scripts/prepare-engine.mjs && vite",
+    "build": "node scripts/prepare-engine.mjs && tsc --noEmit && vite build",
+    "build:demo": "tsc --noEmit && vite build --mode demo",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "models": "node scripts/fetch-models.mjs",
+    "token-server": "node server/token.mjs"
   },
   "dependencies": {
-    "@google/genai": "^1.21.0",
-    "react-dom": "^19.1.1",
-    "react": "^19.1.1"
+    "@browsermt/bergamot-translator": "^0.4.9",
+    "@fontsource-variable/gabarito": "^6.0.1",
+    "@google/genai": "^3.12.0",
+    "@huggingface/transformers": "^4.4.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "@types/node": "^22.14.0",
-    "@vitejs/plugin-react": "^5.0.0",
-    "typescript": "~5.8.2",
-    "vite": "^6.2.0"
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^5.2.0",
+    "typescript": "5.8",
+    "vite": "^6.4.6",
+    "vitest": "^3.2.7"
   }
 }
