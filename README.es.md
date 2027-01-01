@@ -124,6 +124,6 @@ scripts/          descarga de los modelos y preparación de WebAssembly
 
 [Whisper](https://github.com/openai/whisper) base en la exportación de [onnx-community](https://huggingface.co/onnx-community/whisper-base) (Apache 2.0), con [Transformers.js](https://github.com/huggingface/transformers.js). [Modelos de Firefox Translations](https://github.com/mozilla/firefox-translations-models) y [Bergamot](https://github.com/browsermt/bergamot-translator) (MPL 2.0). Voces hechas con [Piper](https://github.com/OHF-Voice/piper1-gpl), a partir de los conjuntos cadu (CC0) y LJ Speech (dominio público). Tipografía [Gabarito](https://fonts.google.com/specimen/Gabarito) (OFL).
 
-## Autor
+## Licencia
 
-Hecho por [Guilherme Pinheiro de Oliveira](https://full-stack-ai-portfolio.vercel.app/).
+[MIT](LICENSE). Hecho por [Guilherme Pinheiro de Oliveira](https://full-stack-ai-portfolio.vercel.app/).
