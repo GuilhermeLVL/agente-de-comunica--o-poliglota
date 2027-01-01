@@ -47,6 +47,8 @@ export function useRehearsal() {
     if (from === undefined || from < rehearsal.duration) void a.play().catch(() => setFailed(true));
     setPlaying(true);
   }, []);
+  /** Browsers only let a page start by itself without sound. */
+  const playMuted = useCallback(() => { if (audio.current) audio.current.muted = true; setMuted(true); play(0); }, [play]);
   const pause = useCallback(() => { audio.current?.pause(); until.current = null; setPlaying(false); }, []);
   const seek = useCallback((t: number) => { if (audio.current) audio.current.currentTime = Math.min(t, rehearsal.duration); until.current = null; setTime(t); }, []);
   const end = useCallback(() => { pause(); seek(rehearsal.duration); }, [pause, seek]);
@@ -57,5 +59,5 @@ export function useRehearsal() {
 
   const all = useMemo(() => [...rehearsal.utterances, ...extra], [extra]);
   const over = time >= rehearsal.duration - 0.3;
-  return { time, playing, muted, over, extra, all, duration: Math.max(rehearsal.duration, extra.at(-1)?.end ?? 0), play, pause, seek, end, say, setMuted, clearExtra: () => setExtra([]) };
+  return { time, playing, muted, over, extra, all, duration: Math.max(rehearsal.duration, extra.at(-1)?.end ?? 0), play, playMuted, pause, seek, end, say, setMuted, clearExtra: () => setExtra([]) };
 }
