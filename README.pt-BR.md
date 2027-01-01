@@ -10,6 +10,8 @@
 
 **[Abrir a demonstração interativa](https://full-stack-ai-portfolio.vercel.app/projects?p=poliglota)**
 
+A página está em português, inglês, espanhol e chinês. Quem lê em inglês fica do lado do inglês na reunião. Em espanhol e chinês, cada fala do exemplo aparece também na língua da pessoa.
+
 Feito com TypeScript, React, Whisper, modelos de tradução da Mozilla e WebAssembly. O Gemini Live é opcional.
 
 ## O problema
@@ -65,7 +67,7 @@ Tudo roda no navegador. O único servidor é pequeno, troca a chave do Google po
 
 ## Como foi testado
 
-- **60 testes** passaram em 1º de janeiro de 2027. Eles cobrem acordo de um lado só, recusa, "deixa eu ver", decisão que muda duas vezes, citação inventada, armazenamento quebrado e o servidor de token.
+- **84 testes** passaram em 1º de janeiro de 2027. Eles cobrem acordo de um lado só, recusa, "deixa eu ver", decisão que muda duas vezes, citação inventada, armazenamento quebrado e o servidor de token.
 - O corte de fala e a trava de eco são testados com voz gravada, guardada em `tests/audio`.
 - O intérprete local rodou no Chrome com uma voz gravada no lugar do microfone, e com o som de outra aba. Cada fala levou cerca de 1 segundo para ser ouvida e menos de 0,4 para ser traduzida, numa máquina compartilhada de 2 núcleos.
 - **O caminho do Gemini foi escrito a partir da documentação atual e não rodou contra o serviço real.** O modelo opcional da ata foi testado só com respostas falsas.

@@ -10,6 +10,8 @@ English · [Português](README.pt-BR.md) · [Español](README.es.md)
 
 **[Try the interactive demo](https://full-stack-ai-portfolio.vercel.app/projects?p=poliglota)**
 
+The page is in English, Portuguese, Spanish and Chinese. Read it in English and you sit on the English side of the meeting. In Spanish and Chinese, each line of the example also comes in your language.
+
 Built with TypeScript, React, Whisper, Mozilla's translation models and WebAssembly. Gemini Live is optional.
 
 ## The problem
@@ -65,7 +67,7 @@ Everything runs in the browser. The only server is a small one that trades the G
 
 ## How it was tested
 
-- **60 tests** passed on 1 January 2027. They cover one-sided agreements, refusals, "let me check", a decision that changes twice, invented quotes, broken storage and the token server.
+- **84 tests** passed on 1 January 2027. They cover one-sided agreements, refusals, "let me check", a decision that changes twice, invented quotes, broken storage and the token server.
 - The segmenter and the echo guard are tested on recorded speech, kept in `tests/audio`.
 - The local interpreter was run in Chrome with a recorded voice as the microphone, and with the sound of another tab. Each line took about 1 second to hear and under 0.4 to translate on a shared 2-core machine.
 - **The Gemini path was written from the current documentation and has not been run against the real service.** The optional minutes model was tested only with fake answers.

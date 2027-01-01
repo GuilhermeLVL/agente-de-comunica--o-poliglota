@@ -10,6 +10,8 @@
 
 **[Abrir la demostración interactiva](https://full-stack-ai-portfolio.vercel.app/projects?p=poliglota)**
 
+La página está en español, inglés, portugués y chino. Quien lee en inglés queda del lado del inglés en la reunión. En español y chino, cada frase del ejemplo aparece también en el idioma de la persona.
+
 Hecho con TypeScript, React, Whisper, modelos de traducción de Mozilla y WebAssembly. Gemini Live es opcional.
 
 ## El problema
@@ -65,7 +67,7 @@ Todo corre en el navegador. El único servidor es pequeño, cambia la clave de G
 
 ## Cómo se probó
 
-- **60 pruebas** pasaron el 1 de enero de 2027. Cubren acuerdo de un solo lado, rechazo, "déjame ver", una decisión que cambia dos veces, cita inventada, almacenamiento roto y el servidor de tokens.
+- **84 pruebas** pasaron el 1 de enero de 2027. Cubren acuerdo de un solo lado, rechazo, "déjame ver", una decisión que cambia dos veces, cita inventada, almacenamiento roto y el servidor de tokens.
 - El corte de frases y la protección contra eco se prueban con voz grabada, guardada en `tests/audio`.
 - El intérprete local corrió en Chrome con una voz grabada en lugar del micrófono, y con el sonido de otra pestaña. Cada frase tardó cerca de 1 segundo en escucharse y menos de 0,4 en traducirse, en una máquina compartida de 2 núcleos.
 - **La parte de Gemini se escribió a partir de la documentación actual y no corrió contra el servicio real.** El modelo opcional del acta se probó solo con respuestas falsas.
@@ -105,7 +107,6 @@ npm run build
 - La app conoce dos lados, y no quién es quién dentro de la reunión.
 - Compartir una pestaña con sonido funciona en Chrome y en Edge. Safari y Firefox no lo ofrecen.
 - Las reuniones guardadas quedan en este navegador. Borrar sus datos lo borra todo.
-- La interfaz está en portugués.
 
 ## Estructura del proyecto
 
