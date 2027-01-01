@@ -1,5 +1,6 @@
 import { lazy, Suspense, useMemo, useState } from 'react';
 import { takeMinutes } from '../core/minutes.ts';
+import { lang, t } from '../lang.ts';
 import type { Quote } from '../core/types.ts';
 import { offers, rehearsal } from '../rehearsal/index.ts';
 import { Icon } from './Icon.tsx';
@@ -51,12 +52,13 @@ function Rehearsal({ onLive }: { onLive?: () => void }) {
 
   return (
     <div className="app" data-started={started || undefined}>
-      <Stage line={started ? line : null} before={before} mark={mark?.text}
-        top={!started && <p className="now hello">They speak English.</p>}
+      <Stage mine={rehearsal.mine} theirs={rehearsal.theirs} line={started ? line : null} before={before} mark={mark?.text}
+        top={!started && <p className="now hello">{rehearsal.mine === 'en' ? 'Eles falam português.' : 'They speak English.'}</p>}
         tape={<Tape talk={r.all.slice(0, started ? undefined : 0)} peaks={rehearsal.peaks} time={r.time} span={[0, r.duration]} minutes={minutes} onSeek={(t) => { free(); r.seek(t); }} />}
         bottom={!started ? (
           <div className="start">
-            <p className="now hello">Você fala português.</p>
+            <p className="now hello">{rehearsal.mine === 'en' ? 'Você fala inglês.' : 'Você fala português.'}</p>
+            {(lang === 'es' || lang === 'zh') && <p className="cap">{t('A reunião é em inglês e português. Cada fala aparece também na sua língua.')}</p>}
             <div className="acts"><button type="button" className="main" onClick={() => r.play(0)}><Icon name="play" /> Ouvir a reunião</button>{onLive && <button type="button" onClick={onLive}><Icon name="mic" /> Usar na minha reunião</button>}</div>
           </div>
         ) : (
