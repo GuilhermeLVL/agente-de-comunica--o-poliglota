@@ -1,7 +1,7 @@
 /**
  * Downloads the models once, about 150 MB, to public/models. After that the local interpreter works offline.
  * The files come from packages on the npm registry that only carry weights. Nothing in them is executed, and every
- * file is checked against its SHA-256. The translation hashes are the ones Mozilla publishes in
+ * file is checked against its SHA-256. The hashes of the two translation models are the ones Mozilla publishes in
  * github.com/mozilla/firefox-translations-models (models/base-memory/{enpt,pten}/metadata.json).
  */
 import { createHash } from 'node:crypto';
