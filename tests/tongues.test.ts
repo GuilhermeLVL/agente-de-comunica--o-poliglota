@@ -31,8 +31,9 @@ describe('the meeting from the English side', () => {
 });
 
 describe('the dictionaries', () => {
-  const said = [...pt.utterances, ...lines].flatMap((u) => sentences(u.text).map((s) => s.text)), m = takeMinutes(pt.utterances);
-  it.each(Object.entries(books))('%s has every line that is said, the topics and the questions', (_, b) => expect([...said, ...TIPS, ...m.decisions.map((d) => d.topic), ...m.tasks.map((t) => t.what), ...m.open.map((o) => o.topic)].filter((s) => !b[s])).toEqual([]));
+  const said = [...pt.utterances, ...lines].flatMap((u) => sentences(u.text).map((s) => s.text)), all = pt.utterances.map((_, i) => takeMinutes(pt.utterances.slice(0, i + 1)));
+  const topics = all.flatMap((m) => [...m.decisions.map((d) => d.topic), ...m.tasks.map((t) => t.what), ...m.open.map((o) => o.topic)]);
+  it.each(Object.entries(books))('%s has every line that is said, the topics and the questions', (_, b) => expect([...said, ...TIPS, ...topics].filter((s) => !b[s])).toEqual([]));
   it('the three have the same keys', () => { const k = Object.keys(books.en).sort(); expect(Object.keys(books.es).sort()).toEqual(k); expect(Object.keys(books.zh).sort()).toEqual(k); });
   it('in English, a line in Portuguese reads as the local model translated it', () => { for (const u of [...pt.utterances, ...lines]) if (u.lang === 'pt') expect(sentences(u.text).map((s) => books.en[s.text]).join(' ')).toBe(u.translation); });
 });

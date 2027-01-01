@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ask, type Answer } from '../core/ask.ts';
-import { clock, gloss, sayDay, saySlots, WHO } from '../core/export.ts';
+import { clock, COMMA, gloss, sayDay, saySlots, WHO } from '../core/export.ts';
 import { hear } from '../core/tongues.ts';
 import { lang, RAW, t } from '../lang.ts';
 import type { Minutes, Quote, Utterance } from '../core/types.ts';
@@ -15,7 +15,7 @@ function Said({ q, onQuote }: { q: Quote; onQuote: OnQuote }) {
 
 const SENTENCE = {
   decision: (a: Extract<Answer, { kind: 'decision' }>) => <><h2>{a.topic}</h2><p className="val" {...RAW}><mark>{saySlots(a.slots)}</mark>{a.before && <s>{saySlots(a.before)}</s>}</p></>,
-  task: (a: Extract<Answer, { kind: 'task' }>) => <><h2>{a.what}</h2><p className="val" {...RAW}><mark>{[t(WHO[a.who]), sayDay(a.due)].filter(Boolean).join(', ')}</mark></p></>,
+  task: (a: Extract<Answer, { kind: 'task' }>) => <><h2>{a.what}</h2><p className="val" {...RAW}><mark>{[t(WHO[a.who]), sayDay(a.due)].filter(Boolean).join(COMMA)}</mark></p></>,
   open: (a: Extract<Answer, { kind: 'open' }>) => <><h2>{a.topic}</h2><p {...RAW}>{[t('Não foi decidido.'), a.slots.length > 0 && t('Falaram em {valor}.', { valor: saySlots(a.slots) }), t(a.waitingOn === 'me' ? 'Falta resposta sua.' : 'Falta resposta deles.')].filter(Boolean).join(lang === 'zh' ? '' : ' ')}</p></>,
 };
 function Reply({ q, a, onQuote, onBack }: { q: string; a: Answer; onQuote: OnQuote; onBack: () => void }) {
@@ -60,8 +60,8 @@ export function Sheet({ minutes, talk, onQuote, started, tips = TIPS, children }
                   <p className="val" {...RAW}><mark key={saySlots(d.slots)}>{saySlots(d.slots)}</mark>{d.previous.length > 0 && <s>{saySlots(d.previous.at(-1)!.slots)}</s>}</p>
                   {d.quotes.map((q) => <Said key={q.utteranceId} q={q} onQuote={onQuote} />)}
                 </article>))}</section>}
-              {minutes.tasks.length > 0 && <section><h2>Tarefas</h2><ul>{minutes.tasks.map((k) => <li key={k.id}><button type="button" className="row" onClick={() => onQuote(k.quote)}><b>{k.what}</b><span data-who={k.who} {...RAW}>{[t(WHO[k.who]), sayDay(k.due)].filter(Boolean).join(', ')}</span></button></li>)}</ul></section>}
-              {minutes.open.length > 0 && <section><h2>Sem resposta</h2><ul>{minutes.open.map((o) => <li key={o.id}><button type="button" className="row" onClick={() => onQuote(o.quote)}><b {...RAW}>{t(o.topic)}{o.slots.length > 0 && `, ${saySlots(o.slots)}`}</b><span className="wait">{o.waitingOn === 'me' ? 'Esperando você' : 'Esperando eles'}</span></button></li>)}</ul></section>}
+              {minutes.tasks.length > 0 && <section><h2>Tarefas</h2><ul>{minutes.tasks.map((k) => <li key={k.id}><button type="button" className="row" onClick={() => onQuote(k.quote)}><b>{k.what}</b><span data-who={k.who} {...RAW}>{[t(WHO[k.who]), sayDay(k.due)].filter(Boolean).join(COMMA)}</span></button></li>)}</ul></section>}
+              {minutes.open.length > 0 && <section><h2>Sem resposta</h2><ul>{minutes.open.map((o) => <li key={o.id}><button type="button" className="row" onClick={() => onQuote(o.quote)}><b {...RAW}>{t(o.topic)}{o.slots.length > 0 && `${COMMA}${saySlots(o.slots)}`}</b><span className="wait">{o.waitingOn === 'me' ? 'Esperando você' : 'Esperando eles'}</span></button></li>)}</ul></section>}
             </>
           )}
       </div>

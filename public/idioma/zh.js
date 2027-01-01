@@ -60,6 +60,7 @@ Idioma.dic({
   "Perguntar": "提问",
   "Demonstração": "演示",
   "Contrato revisto": "修订后的合同",
+  "Contrato revisado": "修订后的合同",
   "Dados de teste": "测试数据",
   "Preço por entrega": "每单价格",
   "segunda": "周一",

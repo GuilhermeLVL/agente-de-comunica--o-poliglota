@@ -60,6 +60,7 @@ Idioma.dic({
   "Perguntar": "Ask",
   "Demonstração": "Demo",
   "Contrato revisto": "Revised contract",
+  "Contrato revisado": "Revised contract",
   "Dados de teste": "Test data",
   "Preço por entrega": "Price per delivery",
   "segunda": "Monday",
